@@ -97,12 +97,12 @@ function number(n,x,color) {
   return `<path d="${path}" transform="translate(${x} ${95-7*scale}) scale(${scale})" fill="${color}"/>`;
 }
 
-function card(title, a, b, sunset) {
+function card(title, a, b, sunset, narrow) {
   const edge=sunset?'#663858':'#433867';
   const accent=sunset?'#ffbb94':'#c8acff';
   const mask='frame'+Number(sunset);
   const shape='M8 0H440V4H444V8H448V144H444V148H440V152H8V148H4V144H0V8H4V4H8Z';
-  return `<g transform="translate(${sunset?464:0} 0)">
+  return `<g transform="translate(${sunset ? (narrow ? "0 164" : "464 0") : "0 0"})">
     <clipPath id="${mask}"><path d="${shape}"/></clipPath>
     <g clip-path="url(#${mask})">
       ${rect(0,0,448,152,'#18172f')}
@@ -114,12 +114,12 @@ function card(title, a, b, sunset) {
     ${text(24,128,a[1],16,'#d4cfe9')}${text(166,128,b[1],16,'#d4cfe9')}
   </g>`;
 }
-function cards({days,repos,stars}) {
+function cards({days,repos,stars},narrow=false) {
   const count=days.reduce((sum,d)=>sum+d.contributionCount,0);
   const active=days.filter(d=>d.contributionCount>0).length;
-  return svg(912,152,`Past year: ${count} contributions, ${active} active days. ${repos} public repositories, ${stars} repositories starred.`,
+  return svg(narrow?448:912,narrow?316:152,`Past year · Contributions: ${count}, active days: ${active}. Public repositories: ${repos}, starred: ${stars}.`,
     card('PAST YEAR',[count,'Contributions'],[active,'Active days'],false)+
-    card('GITHUB',[repos,'Public repos'],[stars,'Starred'],true));
+    card('GITHUB',[repos,'Public repos'],[stars,'Starred'],true,narrow));
 }
 
 // Move across the calendar in chronological order. Each column has only
@@ -163,22 +163,33 @@ function snake(days) {
   if (food.length!==days.filter(d=>d.contributionCount).length) throw new Error('Incomplete path');
   const maxTail=8+Math.min(8,food.length);
   for(let i=0;i<maxTail+3;i++) move(weeks.length+i,row);
-  const ticks=path.length+12;
+  const ticks=path.length+3;
   const duration=Math.max(10,ticks*0.106);
   const pct=t=>(100*t/ticks).toFixed(3)+'%';
-  let styles=`@keyframes walk {
+  // Give every part the same starting phase, so the snake is visible on load.
+  const phase=-14*duration/ticks;
+  const angles=path.map(([x,y],i)=>{
+    const [nx,ny]=path[i+1] || [x+1,y];
+    return pct(i)+'{transform:rotate('+(nx>x ? 0 : ny>y ? 90 : -90)+'deg)}';
+  });
+  let styles=`@keyframes turn {${angles.join('')}100%{transform:rotate(0deg)}}
+.face{transform-origin:8px 8px;animation:turn ${duration}s steps(1,end) ${phase}s infinite}
+
+@keyframes walk {
 ${path.map(([x,y],i)=>pct(i)+'{transform:translate('+x+'px,'+y+'px)}').join('\n')}
 100%{transform:translate(${path.at(-1)[0]}px,${Y(row)}px)}}
 .mover{animation:walk ${duration}s linear infinite both}
-@media(prefers-reduced-motion:reduce){.mover,.eat,.grow{animation:none!important}.mover{display:none}.still{display:inline!important}}
+@media(prefers-reduced-motion:reduce){.mover,.eat,.grow{animation:none!important}.mover,.pop{display:none}.still{display:inline!important}}
 `;
-  let dots='';
+  let dots='', sparks='';
   for (const {x,y,t} of food) {
     const index=weeks[x].find(d=>d.weekday===y).contributionCount;
     const color=index<2?'#9673ee':index<4?'#d497ff':index<8?'#ff9dc0':'#ffcf78';
     styles+=`@keyframes eat${t}{0%,${pct(t)}{opacity:1}${pct(t+1)},${pct(ticks-6)}{opacity:0}100%{opacity:1}}
 `;
-    dots+=`<g class="eat" style="animation:eat${t} ${duration}s linear infinite">${rect(X(x)+1,Y(y)+1,13,13,color,'rx="2"')}
+    styles+=`@keyframes pop${t}{0%,${pct(t)}{opacity:0;transform:scale(.3)}${pct(t+1)}{opacity:1;transform:scale(.65)}${pct(t+6)},100%{opacity:0;transform:scale(1.3)}}\n`;
+    sparks+=`<g transform="translate(${X(x)+8} ${Y(y)+8})"><path class="pop" fill="#ffd68a" style="animation:pop${t} ${duration}s linear ${phase}s infinite" d="M-2-21h4v7h-4zM-2 14h4v7h-4zM-21-2h7v4h-7zM14-2h7v4h-7zM-15-15h4v4h-4zM11-15h4v4h-4zM-15 11h4v4h-4zM11 11h4v4h-4z"/></g>`;
+    dots+=`<g class="eat" style="animation:eat${t} ${duration}s linear ${phase}s infinite">${rect(X(x)+1,Y(y)+1,13,13,color,'rx="2"')}
       <path transform="translate(${X(x)+3} ${Y(y)+3})" fill="#fff6dd" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/></g>`;
   }
   const head=`<path fill="#ff8faa" d="M15 8h7v-2h2v2h-2v2h2v2h-2v-2h-7z"/>
@@ -190,21 +201,21 @@ ${path.map(([x,y],i)=>pct(i)+'{transform:translate('+x+'px,'+y+'px)}').join('\n'
   for(let i=maxTail;i>=0;i--){
     const size=i>0?Math.max(8,14-2*Math.floor(i/5)):16;
     const offset=(16-size)/2;
-    let segment=i===0?head:rect(offset,offset,size,size,colors[Math.min(i-1,7)],'rx="2"');
+    let segment=i===0?`<g class="face">${head}</g>`:rect(offset,offset,size,size,colors[Math.min(i-1,7)],'rx="2"');
     if(i>8){
       const eaten=food[i-9].t;
       styles+=`@keyframes grow${i}{0%,${pct(eaten)}{opacity:0}${pct(eaten+1)},100%{opacity:1}}
 `;
-      segment=`<g class="grow" style="animation:grow${i} ${duration}s linear infinite">${segment}</g>`;
+      segment=`<g class="grow" style="animation:grow${i} ${duration}s linear ${phase}s infinite">${segment}</g>`;
     }
     body+=`<g class="mover" style="animation-delay:${(i-14)*duration/ticks}s">${segment}</g>`;
   }
   const still=`<g class="still" style="display:none" transform="translate(${X(8)} ${Y(3)})">${head}${colors.map((c,i)=>rect(-16*(i+1),2,12,12,c,'rx="2"')).join('')}</g>`;
-  return svg(912,174,`Contribution snake · ${days[0].date} – ${days.at(-1).date} · ${food.length} active days`,
+  return svg(912,174,`Contribution snake · ${days[0].date} – ${days.at(-1).date} · Active days: ${food.length}`,
     `<style>${styles}</style>
     <defs><clipPath id="board"><rect x="${left-4}" y="40" width="${step*weeks.length+8}" height="122"/></clipPath></defs>
     ${rect(0,0,912,174,'#16152b','rx="8"')}${months}${grid}${dots}
-    <g clip-path="url(#board)">${body}${still}</g>`);
+    <g clip-path="url(#board)">${body}${still}</g>${sparks}`);
 }
 
 const stats = process.argv[2] ? JSON.parse(await readFile(process.argv[2],'utf8')) : await publicStats();
@@ -217,5 +228,6 @@ if(!valid(repos) || !valid(stars) || !days.length || days.length>372 ||
 const out=process.env.ART_DIR || 'output';
 await mkdir(out,{recursive:true});
 await writeFile(out+'/stats.svg',cards(stats));
+await writeFile(out+'/stats-mobile.svg',cards(stats,true));
 await writeFile(out+'/snake.svg',snake(days));
 console.log('Rendered',days.length,'calendar days and',days.filter(d=>d.contributionCount).length,'active days.');

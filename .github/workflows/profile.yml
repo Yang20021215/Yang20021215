@@ -26,7 +26,7 @@ jobs:
         run: node scripts/profile.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Publish only the two SVGs
+      - name: Publish only the profile SVGs
         shell: bash
         run: |
           set -eu
@@ -36,9 +36,9 @@ jobs:
           else
             git worktree add --orphan -b art "$RUNNER_TEMP/art"
           fi
-          cp output/{snake,stats}.svg "$RUNNER_TEMP/art/"
+          cp output/{snake,stats,stats-mobile}.svg "$RUNNER_TEMP/art/"
           cd "$RUNNER_TEMP/art"
-          git add -- snake.svg stats.svg
+          git add -- snake.svg stats.svg stats-mobile.svg
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public profile artwork'
           git push origin HEAD:refs/heads/art

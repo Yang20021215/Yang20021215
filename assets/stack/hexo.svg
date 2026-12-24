@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="86" viewBox="0 0 90 86" role="img">
+  <title>Hexo</title>
+  <g shape-rendering="crispEdges">
+    <path fill="#443665" d="M6 1h78v4h4v76h-4v4H6v-4H2V5h4z"/>
+    <path fill="#191830" d="M7 3h76v4h3v70h-3v4H7v-4H4V7h3z"/>
+    <g transform="translate(24 11) scale(1.75)"><path fill="#4cbdf6" d="M11 0h2v1h2v1h2v1h2v1h2v1h1v14h-1v1h-2v1h-2v1h-2v1h-2v1h-2v-1H9v-1H7v-1H5v-1H3v-1H2V5h1V4h2V3h2V2h2V1h2z"/><path fill="#f2faff" d="M7 6h3v5h4V6h3v12h-3v-5h-4v5H7z"/></g>
+  </g>
+  <text x="45" y="71" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="bold" fill="#eeeaff">Hexo</text>
+</svg>

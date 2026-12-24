@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="86" viewBox="0 0 90 86" role="img">
+  <title>HTML5</title>
+  <g shape-rendering="crispEdges">
+    <path fill="#443665" d="M6 1h78v4h4v76h-4v4H6v-4H2V5h4z"/>
+    <path fill="#191830" d="M7 3h76v4h3v70h-3v4H7v-4H4V7h3z"/>
+    <g transform="translate(24 11) scale(1.75)"><path fill="#f5693a" d="M2 1h20v7h-1v7h-1v5h-3v1h-3v1h-4v-1H7v-1H4v-5H3V8H2z"/><path fill="#ff9861" d="M12 3h8v5h-1v7h-1v4h-3v1h-3z"/><path fill="#fff2e4" d="M6 5h12v3H9v2h8v6h-2v1h-2v1h-2v-1H8v-1H7v-3h3v2h4v-3H6z"/></g>
+  </g>
+  <text x="45" y="71" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="bold" fill="#eeeaff">HTML5</text>
+</svg>

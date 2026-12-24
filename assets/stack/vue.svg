@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="86" viewBox="0 0 90 86" role="img">
+  <title>Vue</title>
+  <g shape-rendering="crispEdges">
+    <path fill="#443665" d="M6 1h78v4h4v76h-4v4H6v-4H2V5h4z"/>
+    <path fill="#191830" d="M7 3h76v4h3v70h-3v4H7v-4H4V7h3z"/>
+    <g transform="translate(24 11) scale(1.75)"><path fill="#4ad6a3" d="M0 3h5v2h1v2h1v2h2v2h1v2h1v2h2v-2h1v-2h1V9h2V7h1V5h1V3h5v2h-1v2h-1v2h-2v2h-1v2h-1v2h-2v2h-1v2h-1v2h-1v1h-2v-1h-1v-2H9v-2H8v-2H6v-2H5v-2H4V9H2V7H1V5H0z"/><path fill="#8a97bc" d="M5 3h4v2h1v2h1v2h2V7h1V5h1V3h4v2h-1v2h-1v2h-2v2h-1v2h-1v2h-2v-2h-1v-2H9V9H7V7H6V5H5z"/></g>
+  </g>
+  <text x="45" y="71" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="bold" fill="#eeeaff">Vue</text>
+</svg>

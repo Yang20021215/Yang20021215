@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="86" viewBox="0 0 90 86" role="img">
+  <title>Actions</title>
+  <g shape-rendering="crispEdges">
+    <path fill="#443665" d="M6 1h78v4h4v76h-4v4H6v-4H2V5h4z"/>
+    <path fill="#191830" d="M7 3h76v4h3v70h-3v4H7v-4H4V7h3z"/>
+    <g transform="translate(24 11) scale(1.75)"><g stroke="#afa0ff" stroke-width="2" fill="none"><path d="M7 13v6h9M13 7h2v6h4"/><circle cx="7" cy="7" r="6"/><circle cx="19" cy="7" r="3"/><circle cx="19" cy="19" r="3"/></g><path fill="#ddccff" d="M5 4v6l5-3z"/></g>
+  </g>
+  <text x="45" y="71" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="bold" fill="#eeeaff">Actions</text>
+</svg>

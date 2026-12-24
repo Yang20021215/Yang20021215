@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="86" viewBox="0 0 90 86" role="img">
+  <title>JavaScript</title>
+  <g shape-rendering="crispEdges">
+    <path fill="#443665" d="M6 1h78v4h4v76h-4v4H6v-4H2V5h4z"/>
+    <path fill="#191830" d="M7 3h76v4h3v70h-3v4H7v-4H4V7h3z"/>
+    <g transform="translate(24 11) scale(1.75)"><path fill="#ffdc62" d="M2 1h20v1h1v20h-1v1H2v-1H1V2h1z"/><path fill="#392a39" d="M9 10h3v10h-1v1H6v-1H5v-3h2v2h2zM15 10h5v1h1v2h-2v-1h-3v2h3v1h2v5h-1v1h-5v-1h-1v-2h2v1h3v-2h-2v-1h-3v-5h1z"/></g>
+  </g>
+  <text x="45" y="71" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="12" font-weight="bold" fill="#eeeaff">JavaScript</text>
+</svg>

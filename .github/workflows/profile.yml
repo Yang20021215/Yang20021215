@@ -1,0 +1,44 @@
+name: Refresh profile artwork
+on:
+  schedule:
+    - cron: '23 22 * * *' # 06:23 China Standard Time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/profile.mjs'
+      - '.github/workflows/profile.yml'
+
+permissions:
+  contents: write
+concurrency:
+  group: profile-art
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.repository == 'Yang20021215/Yang20021215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Generate SVGs from the public contribution calendar
+        run: node scripts/profile.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publish only the two SVGs
+        shell: bash
+        run: |
+          set -eu
+          if git ls-remote --exit-code origin refs/heads/art > /dev/null; then
+            git fetch --depth=1 origin refs/heads/art
+            git worktree add --detach "$RUNNER_TEMP/art" FETCH_HEAD
+          else
+            git worktree add --orphan -b art "$RUNNER_TEMP/art"
+          fi
+          cp output/{snake,stats}.svg "$RUNNER_TEMP/art/"
+          cd "$RUNNER_TEMP/art"
+          git add -- snake.svg stats.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public profile artwork'
+          git push origin HEAD:refs/heads/art

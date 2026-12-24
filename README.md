@@ -18,4 +18,4 @@
 
 | [![电脑桌前](./assets/desk.png)](https://yang20021215.github.io/posts/hello-hexo/) | [![湖面日落](./assets/lake.png)](https://yang20021215.github.io/posts/after-sunset/) | [![森林小径](./assets/woods.png)](https://yang20021215.github.io/posts/slow-walk/) |
 | :---: | :---: | :---: |
-| [用 Hexo 搭个小站](https://yang20021215.github.io/posts/hello-hexo/) | [日落后，再等十分钟](https://yang20021215.github.io/posts/after-sunset/) | [一条没有目的地的小路](https://yang20021215.github.io/posts/slow-walk/) |
+| [建站笔记](https://yang20021215.github.io/posts/hello-hexo/) | [日落之后](https://yang20021215.github.io/posts/after-sunset/) | [周末散步](https://yang20021215.github.io/posts/slow-walk/) |

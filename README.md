@@ -14,6 +14,28 @@
 
 小站用 `Hexo` 搭建，文章用 `Markdown` 写。每次推送，`GitHub Actions` 都会把新文章和搜索索引一起更新。
 
+### 技术栈
+
+<p align="center">
+  <img src="./assets/stack/html.svg" width="68" alt="HTML5" title="HTML5">
+  <img src="./assets/stack/css.svg" width="68" alt="CSS3" title="CSS3">
+  <img src="./assets/stack/js.svg" width="68" alt="JavaScript" title="JavaScript">
+  <img src="./assets/stack/vue.svg" width="68" alt="Vue" title="Vue">
+  <img src="./assets/stack/node.svg" width="68" alt="Node.js" title="Node.js">
+  <img src="./assets/stack/hexo.svg" width="68" alt="Hexo" title="Hexo">
+  <img src="./assets/stack/git.svg" width="68" alt="Git" title="Git">
+  <img src="./assets/stack/actions.svg" width="68" alt="GitHub Actions" title="GitHub Actions">
+</p>
+
+### GitHub 足迹
+
+<picture>
+  <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/Yang20021215/Yang20021215/art/stats-mobile.svg">
+  <img src="https://raw.githubusercontent.com/Yang20021215/Yang20021215/art/stats.svg" width="100%" alt="近一年贡献次数、活跃天数、公开仓库数和收藏仓库数">
+</picture>
+
+<img src="https://raw.githubusercontent.com/Yang20021215/Yang20021215/art/snake.svg" width="100%" alt="紫色像素贪吃蛇沿贡献日历游动，吃掉发光的贡献格">
+
 ### 小站选读
 
 | [![电脑桌前](./assets/desk.png)](https://yang20021215.github.io/posts/hello-hexo/) | [![湖面日落](./assets/lake.png)](https://yang20021215.github.io/posts/after-sunset/) | [![森林小径](./assets/woods.png)](https://yang20021215.github.io/posts/slow-walk/) |
